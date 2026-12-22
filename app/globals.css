@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* --primary, --secondary and --dark come from theme.ts of the current year. */
+:root {
+  --gutter: clamp(20px, 4vw, 56px);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-dark: color-mix(in srgb, var(--primary) 77%, black);
+  --color-secondary: var(--secondary);
+  --color-dark: var(--dark);
+
+  --font-heading: var(--font-kanvas), sans-serif;
+  --font-body: var(--font-montserrat), sans-serif;
+
+  --text-page-title: clamp(96px, 17vw, 244px);
+  --text-page-title--line-height: 0.82;
+
+  --spacing-gutter: var(--gutter);
+  --spacing-page-top: clamp(36px, 5vw, 72px);
+
+  --breakpoint-nav: 961px;
+
+  --ease-rise: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-wave: wave 26s linear infinite;
+  --animate-slosh: slosh 0.8s linear infinite;
+
+  @keyframes wave {
+    to {
+      transform: translateX(-1440px);
+    }
+  }
+
+   @keyframes slosh {
+    to {
+      transform: translateX(-1200px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-dark font-body text-[18px] leading-[1.55] font-medium text-white;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3;
+  }
+}
+
+@utility heading {
+  @apply font-heading font-medium uppercase;
+  line-height: 1;
+}
+
+@utility page-width {
+  @apply mx-auto max-w-[1440px] px-gutter;
+}
+
+/* The states of the loading screen, see components/Intro.tsx */
+@custom-variant intro-loading (:root[data-intro="loading"] &);
+@custom-variant intro-covering (:root:is([data-intro="loading"], [data-intro="loaded"]) &);
+@custom-variant intro-playing (:root[data-intro] &);
+
+:root[data-intro] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+body {
+  @variant intro-covering {
+    visibility: hidden;
+  }
+}
