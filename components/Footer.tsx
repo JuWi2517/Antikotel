@@ -45,15 +45,6 @@ export async function Footer() {
             </li>
           </ul>
         </div>
-
-        <div className="flex-[1_1_200px]">
-          <h2 className="heading mb-2 text-[30px]">{texts.footer.partners}</h2>
-          <ul>
-            {info.partners.map((partner) => (
-              <li key={partner}>{partner}</li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       <div className="mt-14 flex flex-wrap justify-between gap-x-8 gap-y-2 text-[15px]">

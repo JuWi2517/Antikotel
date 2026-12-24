@@ -8,6 +8,7 @@ export const cs = {
     program: "Program",
     about: "O festivalu",
     bands: "Pro kapely",
+    partners: "Partneři",
     info: "Info",
     tickets: "Vstupenky",
     otherLanguage: "English version",
@@ -16,9 +17,7 @@ export const cs = {
   home: {
     loading: "Načítání webu",
     buyTickets: "Koupit vstupenky",
-    bandCount: (bands: number) => `${bands} kapel ve třech dnech`,
     fullLineup: "Celý line-up",
-    moreBands: (bands: number) => `a dalších ${bands} kapel`,
     kids: "Dětský program",
     kidsButton: "Kdy to začíná",
     kidsPhotos: "Fotky z dětského programu",

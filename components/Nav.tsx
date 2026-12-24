@@ -25,6 +25,7 @@ export function Nav({ locale, texts }: NavProps) {
     { href: `/${locale}/program`, label: texts.program },
     { href: `/${locale}/about`, label: texts.about },
     { href: `/${locale}/bands`, label: texts.bands },
+    { href: `/${locale}/partners`, label: texts.partners },
   ];
 
   const linkStyle =

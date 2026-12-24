@@ -10,6 +10,7 @@ export const en: Texts = {
     program: "Program",
     about: "About",
     bands: "For bands",
+    partners: "Partners",
     info: "Info",
     tickets: "Tickets",
     otherLanguage: "Česká verze",
@@ -18,9 +19,7 @@ export const en: Texts = {
   home: {
     loading: "Loading the website",
     buyTickets: "Buy tickets",
-    bandCount: (bands) => `${bands} bands in three days`,
     fullLineup: "Full line-up",
-    moreBands: (bands) => `and ${bands} more bands`,
     kids: "Kids program",
     kidsButton: "When it starts",
     kidsPhotos: "Photos from the kids program",

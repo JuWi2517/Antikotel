@@ -13,8 +13,6 @@ export const info = {
     instagram: "https://www.instagram.com/antikotel_louny",
     facebook: "https://www.facebook.com/antikotel.cz",
   },
-  partners: ["Ústecký kraj", "Městská knihovna Louny", "GBR", "[Další partneři]"],
   termsUrl: "#",
   privacyUrl: "#",
 };
-  
