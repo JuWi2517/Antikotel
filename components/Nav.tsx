@@ -28,10 +28,10 @@ export function Nav({ locale, texts }: NavProps) {
     { href: `/${locale}/partners`, label: texts.partners },
   ];
 
-  const linkStyle =
-    "flex min-h-12 items-center hover:text-secondary aria-[current=page]:text-secondary max-nav:text-[40px] max-nav:text-black!";
-  const mobileMenuStyle =
-    "max-nav:absolute max-nav:inset-x-0 max-nav:top-full max-nav:flex-col max-nav:items-end max-nav:gap-1 max-nav:bg-secondary max-nav:px-5 max-nav:pt-4 max-nav:pb-7";
+const linkStyle =
+  "flex min-h-12 items-center hover:text-secondary aria-[current=page]:text-secondary max-nav:min-h-15 max-nav:justify-end max-nav:border-b-4 max-nav:border-black max-nav:text-[50px] max-nav:text-black!";
+const mobileMenuStyle =
+  "max-nav:absolute max-nav:inset-x-0 max-nav:top-full max-nav:max-h-[calc(100dvh-84px)] max-nav:flex-col max-nav:items-stretch max-nav:gap-0 max-nav:overflow-y-auto max-nav:bg-secondary max-nav:px-5 max-nav:pt-3 max-nav:pb-5";
 
   return (
     <header
@@ -80,7 +80,7 @@ export function Nav({ locale, texts }: NavProps) {
           <Link
             href={ticketsPath}
             aria-current={pathname === ticketsPath ? "page" : undefined}
-            className="flex min-h-12 items-center bg-white px-[18px] text-black outline-secondary hover:bg-secondary max-nav:outline-black aria-[current=page]:bg-secondary"
+            className="flex min-h-12 items-center bg-white px-[18px] text-black outline-secondary hover:bg-secondary max-nav:mt-4 max-nav:min-h-15 max-nav:justify-center max-nav:text-[40px] max-nav:outline-black aria-[current=page]:bg-secondary"
           >
             {texts.tickets}
           </Link>
