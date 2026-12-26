@@ -23,6 +23,7 @@ export type Slot = {
   from: string;
   to: string;
   name: string | Localized;
+  genre?: string;
 };
 
 export type Stage = {

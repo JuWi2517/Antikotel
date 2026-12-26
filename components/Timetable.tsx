@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Texts } from "@/content/texts/cs";
 import type { Locale, ProgramDay, Slot } from "@/content/types";
 import { labelColors } from "@/lib/labelColors";
+import { bandRows } from "@/content";
 
 type TimetableProps = {
   days: ProgramDay[];
@@ -64,6 +65,11 @@ export function Timetable({ days, locale, texts }: TimetableProps) {
   const width = (slot: Slot) => `${((toHours(slot.to) - toHours(slot.from)) / hourCount) * 100}%`;
   const nameOf = (slot: Slot) => (typeof slot.name === "string" ? slot.name : slot.name[locale]);
 
+  // Ignores the \u00AD in program names and endings like "(JP)" in the line-up.
+  const linkOf = (slot: Slot) =>
+    bandRows
+      .flatMap((row) => row.bands)
+      .find((band) => band.name.startsWith(nameOf(slot).replace("\u00AD", "")))?.url;
   return (
     <>
       <div className="mb-[clamp(28px,3.4vw,48px)] flex flex-wrap items-end justify-between gap-x-12 gap-y-7">
@@ -118,7 +124,7 @@ export function Timetable({ days, locale, texts }: TimetableProps) {
             <h2 className="heading w-[132px] flex-none pt-[18px] pr-3 text-[36px] leading-[0.92]">
               {stage.name[locale]}
             </h2>
-            <div className="relative h-46 flex-1">
+            <div className="relative h-52 flex-1">
               {hours.map((hour) => (
                 <span
                   key={hour}
@@ -127,9 +133,11 @@ export function Timetable({ days, locale, texts }: TimetableProps) {
                 />
               ))}
               {stage.slots.map((slot) => (
-                <article
+               <a
                   key={slot.from}
-                  className={`absolute inset-y-4 overflow-hidden pt-3 pr-2 pb-2 pl-2.5 ${labelColors[stage.color]} ${isOver(slot) ? "opacity-40" : ""}`}
+                  href={linkOf(slot)}
+                  target="_blank"
+                  className={`absolute inset-y-4 overflow-hidden pt-3 pr-2 pb-2 pl-2.5 outline-black transition-transform duration-200 ${linkOf(slot) ? "hover:-rotate-2" : ""} ${labelColors[stage.color]} ${isOver(slot) ? "opacity-40" : ""}`}
                   style={{
                     left: position(toHours(slot.from)),
                     width: `calc(${width(slot)} - 4px)`,
@@ -140,8 +148,9 @@ export function Timetable({ days, locale, texts }: TimetableProps) {
                     className={`heading leading-[0.96] ${hourCount > 9 ? "text-[29px]" : "text-[36px]"}`}
                   >
                     {nameOf(slot)}
+                    {slot.genre && <span className="mt-1 block text-[22px]">({slot.genre})</span>}
                   </h3>
-                </article>
+                </a>
               ))}
             </div>
           </section>
@@ -150,18 +159,24 @@ export function Timetable({ days, locale, texts }: TimetableProps) {
 
       <ol className="border-b-4 border-black min-[1280px]:hidden">
         {slotsByTime.map((slot) => (
-          <li
-            key={`${slot.from} ${slot.stage.name[locale]}`}
-            className={`heading -mx-2.5 flex min-h-18 items-center gap-3.5 border-t-4 border-black px-2.5 leading-[0.95] ${isPlaying(slot) ? "bg-primary text-white" : ""} ${isOver(slot) ? "opacity-40" : ""}`}
-          >
-            <span className="w-[62px] flex-none text-[28px]">{slot.from}</span>
-            <span className="min-w-0 flex-1 py-3 text-[34px]">{nameOf(slot)}</span>
-            <span
-              className={`flex-none px-[9px] pt-[7px] pb-1.5 text-[20px] leading-none ${labelColors[slot.stage.color]}`}
-            >
-              {slot.stage.name[locale]}
-            </span>
-          </li>
+          <li key={`${slot.from} ${slot.stage.name[locale]}`}>
+              <a
+                href={linkOf(slot)}
+                target="_blank"
+                className={`heading -mx-2.5 flex min-h-18 items-center gap-3.5 border-t-4 border-black px-2.5 leading-[0.95] outline-black ${isPlaying(slot) ? "bg-primary text-white" : ""} ${isOver(slot) ? "opacity-40" : ""}`}
+              >
+                <span className="w-[62px] flex-none text-[28px]">{slot.from}</span>
+                <span className="min-w-0 flex-1 py-3 text-[34px]">
+                  {nameOf(slot)}
+                  {slot.genre && <span className="text-[22px] bottom-1 relative"> ({slot.genre})</span>}
+                </span>
+                <span
+                  className={`flex-none px-[9px] pt-[7px] pb-1.5 text-[20px] leading-none ${labelColors[slot.stage.color]}`}
+                >
+                  {slot.stage.name[locale]}
+                </span>
+              </a>
+            </li>
         ))}
       </ol>
     </>
