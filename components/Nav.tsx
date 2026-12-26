@@ -80,7 +80,7 @@ const mobileMenuStyle =
           <Link
             href={ticketsPath}
             aria-current={pathname === ticketsPath ? "page" : undefined}
-            className="flex min-h-12 items-center bg-white px-[18px] text-black outline-secondary hover:bg-secondary max-nav:mt-4 max-nav:min-h-15 max-nav:justify-center max-nav:text-[40px] max-nav:outline-black aria-[current=page]:bg-secondary"
+            className="flex min-h-12 items-center bg-white px-[18px] text-black outline-secondary hover:bg-secondary max-nav:mt-4 max-nav:min-h-15 max-nav:justify-center max-nav:text-[40px] max-nav:outline-black"
           >
             {texts.tickets}
           </Link>
