@@ -31,7 +31,7 @@ export function Nav({ locale, texts }: NavProps) {
   const linkStyle =
     "flex min-h-12 items-center hover:text-secondary aria-[current=page]:text-secondary max-nav:text-[40px] max-nav:text-black!";
   const mobileMenuStyle =
-    "max-nav:absolute max-nav:inset-x-0 max-nav:top-full max-nav:flex-col max-nav:items-start max-nav:gap-1 max-nav:bg-secondary max-nav:px-5 max-nav:pt-4 max-nav:pb-7";
+    "max-nav:absolute max-nav:inset-x-0 max-nav:top-full max-nav:flex-col max-nav:items-end max-nav:gap-1 max-nav:bg-secondary max-nav:px-5 max-nav:pt-4 max-nav:pb-7";
 
   return (
     <header
