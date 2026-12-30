@@ -47,7 +47,7 @@ export const cs = {
     intro:
       "Aby kapela mohla regulerně hrát na Antikotli, měla by splňovat následujících několik důležitých podmínek:",
     rules: {
-      showUp:"Kapela musí mít svůj stage plán a zaslat nám ho.",
+      showUp:"Kapela musí mít svůj stage plán nebo rider a zaslat nám ho.",
       local: "Musíte mít vlastní nástroje, komba apod.",
       ownSongs: "A musíte mít vlastní repertoár. Výjimka potvrzuje pravidlo.",
     },

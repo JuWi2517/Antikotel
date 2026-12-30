@@ -49,7 +49,7 @@ export const en: Texts = {
     title: "Info for\u00A0bands",
     intro: "For a band to properly play at Antikotel, it should meet a few important conditions:",
     rules: {
-      showUp:"The band must have its own stage plot and send it to us.",
+      showUp:"The band must have its own stage plot or rider and send it to us.",
       local: "You need to bring your own instruments, amps and so on.",
       ownSongs: "And you need to have your own songs. The exception proves the rule.",
     },
