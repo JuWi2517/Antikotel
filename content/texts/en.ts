@@ -34,6 +34,8 @@ export const en: Texts = {
   program: {
     title: "Program",
     day: "Day",
+    notReady: "Still tuning the program",
+    readyWhen: "Times coming in May", 
   },
   tickets: {
     title: "Tickets",
