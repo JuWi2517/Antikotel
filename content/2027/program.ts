@@ -10,6 +10,9 @@ export const programNote: Localized = {
   en: "The program may change.",
 };
 
+// Change to true when the program is ready to be published.
+export const programReady = false;
+
 // Times after midnight belong to the day that started the evening before.
 export const program: ProgramDay[] = [
   {

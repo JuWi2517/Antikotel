@@ -18,6 +18,8 @@ export const cs = {
     loading: "Načítání webu",
     buyTickets: "Koupit vstupenky",
     fullLineup: "Celý line-up",
+    soon: "už brzy",                     
+    followUs: "Sleduj nás na Instagramu", 
     kids: "Dětský program",
     kidsButton: "Kdy to začíná",
     kidsPhotos: "Fotky z dětského programu",
@@ -25,10 +27,13 @@ export const cs = {
   },
   lineup: {
     title: "Line-up",
+    notComplete: "Kapely odhalujeme postupně.", 
   },
   program: {
     title: "Program",
     day: "Den",
+    notReady: "Program ještě ladíme",           
+    readyWhen: "Časy zveřejníme v květnu", 
   },
   tickets: {
     title: "Vstupné",

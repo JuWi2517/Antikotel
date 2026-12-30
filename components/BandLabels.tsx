@@ -1,4 +1,4 @@
-import type { BandRow } from "@/content/types";
+import type { Band, BandRow } from "@/content/types";
 import { headingWidth } from "@/lib/headingWidth";
 import { labelColors } from "@/lib/labelColors";
 
@@ -17,8 +17,12 @@ const labelPadding = 0.12;
 const wrappedListStyle =
   "@max-[640px]:flex-row @max-[640px]:flex-wrap @max-[640px]:gap-x-[0.2em] @max-[640px]:gap-y-[0.24em] @max-[640px]:text-[10.2cqw]";
 
+function labelWidth(band: Band) {
+  return band.name ? headingWidth(band.name) + 2 * labelPadding : (band.width ?? 3);
+}
+
 function rowWidth({ indent, bands }: BandRow) {
-  const labels = bands.map((band) => headingWidth(band.name) + 2 * labelPadding);
+  const labels = bands.map(labelWidth);
   const gaps = (bands.length - 1) * gap;
   return indent + gaps + labels.reduce((sum, width) => sum + width, 0);
 }
@@ -33,15 +37,15 @@ export function BandLabels({ rows, maxFontSize = 100, wrapOnPhone = false }: Ban
         className={`heading flex flex-col gap-[0.25em] text-(length:--label-size) leading-[0.83] ${wrapOnPhone ? wrappedListStyle : ""}`}
         style={{ "--label-size": `${fontSize.toFixed(2)}cqw` } as React.CSSProperties}
       >
-        {rows.map((row) => (
+        {rows.map((row, rowIndex) => (
           <ul
-            key={row.bands[0].name}
+            key={rowIndex}
             className={`flex ${wrapOnPhone ? "@max-[640px]:contents" : ""}`}
             style={{ gap: `${gap}em`, marginLeft: `${row.indent}em` }}
           >
-            {row.bands.map((band) => (
+            {row.bands.map((band, bandIndex) => (
               <li
-                key={band.name}
+                key={bandIndex}
                 className={`group ${wrapOnPhone ? "@min-[640px]:whitespace-nowrap" : "whitespace-nowrap"}`}
                 style={{ transform: `translateY(${band.shift ?? 0}em)` }}
               >
@@ -49,9 +53,12 @@ export function BandLabels({ rows, maxFontSize = 100, wrapOnPhone = false }: Ban
                   href={band.url}
                   target="_blank"
                   className={`block pt-[0.17em] pb-[0.15em] outline-white transition-transform duration-200 ${labelColors[band.color]} ${band.url ? "group-hover:-rotate-2" : ""}`}
-                  style={{ paddingInline: `${labelPadding}em` }}
+                  style={{
+                    paddingInline: `${labelPadding}em`,
+                    width: band.name ? undefined : `${labelWidth(band)}em`,
+                  }}
                 >
-                  {band.name}
+                  {band.name || "\u00A0"}
                 </a>
               </li>
             ))}

@@ -3,7 +3,7 @@ import { Hero } from "@/components/Hero";
 import { PhotoCarousel } from "@/components/PhotoCarousel";
 import { TicketList } from "@/components/TicketList";
 import { Wave } from "@/components/Wave";
-import { bandRows, faq, kidsPhotos, kidsText } from "@/content";
+import { bandRows, faq, info, kidsPhotos, kidsText } from "@/content";
 import { getLocale, getTexts } from "@/lib/locale";
 import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
@@ -11,8 +11,7 @@ import Link from "next/link";
 export const generateMetadata = () => pageMetadata("");
 
 const teaserRows = bandRows.slice(0, 3);
-const bandCount = bandRows.flatMap((row) => row.bands).length;
-const teaserBandCount = teaserRows.flatMap((row) => row.bands).length;
+const hasBands = teaserRows.some((row) => row.bands.some((band) => band.name));
 
 export default async function HomePage() {
   const locale = await getLocale();
@@ -21,16 +20,30 @@ export default async function HomePage() {
   return (
     <main>
       <Hero />
-        <section className="page-width pt-[clamp(16px,2vw,28px)] pb-[clamp(20px,2.4vw,36px)]">
-          <div className="mb-[clamp(22px,2.8vw,40px)] flex flex-wrap items-end justify-center gap-x-12 gap-y-3">
-            <h2 className="heading text-[clamp(88px,15vw,216px)] leading-[0.95] ">
-              Line-up
+                <section className="page-width pt-[clamp(16px,2vw,28px)] pb-[clamp(20px,2.4vw,36px)]">
+          {hasBands ? (
+            <>
+              <h2 className="heading mb-[clamp(22px,2.8vw,40px)] text-center text-[clamp(88px,15vw,216px)] leading-[0.95]">
+                Line-up
+              </h2>
+              <BandLabels rows={teaserRows} />
+            </>
+          ) : (
+            <h2 className="heading flex flex-col items-center py-[2vw] leading-[0.83] whitespace-nowrap">
+              <span className="-rotate-2 bg-white px-[0.12em] pt-[0.16em] pb-[0.1em] text-[min(36vw,290px)] text-black">
+                Line-up
+              </span>
+              <span className="relative -mt-[0.16em] ml-[min(12vw,1.5em)] rotate-2 bg-primary px-[0.14em] pt-[0.17em] pb-[0.12em] text-[min(23vw,180px)]">
+                {texts.home.soon}
+              </span>
             </h2>
-          </div>
-          <BandLabels rows={teaserRows} />
+          )}
           <div className="mt-[clamp(26px,3vw,44px)] flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
-            <Link href={`/${locale}/lineup`} className="heading inline-flex min-h-[clamp(72px,7vw,104px)] items-center bg-white px-[clamp(28px,3vw,44px)] text-[clamp(38px,4vw,58px)] text-black outline-secondary hover:bg-secondary"  >
-                 {texts.home.fullLineup}
+            <Link
+              href={hasBands ? `/${locale}/lineup` : info.contact.instagram}
+              className="heading inline-flex min-h-[clamp(72px,7vw,104px)] items-center bg-white px-[clamp(28px,3vw,44px)] text-[clamp(38px,4vw,58px)] text-black outline-secondary hover:bg-secondary"
+            >
+              {hasBands ? texts.home.fullLineup : texts.home.followUs}
             </Link>
           </div>
         </section>

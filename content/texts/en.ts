@@ -20,6 +20,8 @@ export const en: Texts = {
     loading: "Loading the website",
     buyTickets: "Buy tickets",
     fullLineup: "Full line-up",
+    soon: "coming soon",                 
+    followUs: "Follow us on Instagram",    
     kids: "Kids program",
     kidsButton: "When it starts",
     kidsPhotos: "Photos from the kids program",
@@ -27,6 +29,7 @@ export const en: Texts = {
   },
   lineup: {
     title: "Line-up",
+    notComplete: "We are revealing the bands one by one.",
   },
   program: {
     title: "Program",

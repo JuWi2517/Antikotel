@@ -10,6 +10,8 @@ export type Band = {
   color: LabelColor;
   /** Moves the label down (or up when negative). 1 = the height of the letters. */
   shift?: number;
+  /** Only for a blank label (name: ""). 1 = the height of the letters. */
+  width?: number;
     url?: string;
 };
 

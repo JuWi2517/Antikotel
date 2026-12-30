@@ -1,6 +1,7 @@
 import { Timetable } from "@/components/Timetable";
 import { Wave } from "@/components/Wave";
-import { program, programNote } from "@/content";
+import { EmptyTimetable } from "@/components/EmptyTimetable";
+import { program, programNote, programReady } from "@/content";
 import { getLocale, getTexts } from "@/lib/locale";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -17,8 +18,14 @@ export default async function ProgramPage() {
     <main>
       <div className="bg-white text-black"> 
         <div className="page-width pt-page-top pb-[clamp(32px,4vw,56px)]">
-          <Timetable days={program} locale={locale} texts={texts.program} />
-          <p className="mt-6 font-semibold">{programNote[locale]}</p>
+          {programReady ? (
+            <>
+              <Timetable days={program} locale={locale} texts={texts.program} />
+              <p className="mt-6 font-semibold">{programNote[locale]}</p>
+            </>
+          ) : (
+            <EmptyTimetable />
+          )}
         </div>
       </div>
       <Wave above="white" stripes={["secondary", "primary"]} below="dark" phase={0.05} />
