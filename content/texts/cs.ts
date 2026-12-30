@@ -3,7 +3,7 @@ export const cs = {
     "Hudební festival amatérských kapel z Loun a okolí. Poslední květnový víkend v lounské Stromovce.",
   nav: {
     label: "Hlavní menu",
-    home: "Antikotel, úvodní stránka",
+    home: "Domů",
     lineup: "Line-up",
     program: "Program",
     about: "O festivalu",
@@ -52,8 +52,8 @@ export const cs = {
     intro:
       "Aby kapela mohla regulerně hrát na Antikotli, měla by splňovat následujících několik důležitých podmínek:",
     rules: {
-      showUp:"Kapela musí mít svůj stage plán nebo rider a zaslat nám ho.",
-      local: "Musíte mít vlastní nástroje, komba apod.",
+      stageplan:"Kapela musí mít svůj stage plán nebo rider a zaslat nám ho.",
+      ownInstruments: "Musíte mít vlastní nástroje, komba apod.",
       ownSongs: "A musíte mít vlastní repertoár. Výjimka potvrzuje pravidlo.",
     },
     contact: "Přihlašování kapel na tento ročník už je ukončeno. Podívejte se sem prosím znovu na podzim, kdy se otevře formulář pro další ročník.",

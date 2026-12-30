@@ -13,19 +13,22 @@ type PhotoCarouselProps = {
 const secondsPerPhoto = 4.5;
 
 export function PhotoCarousel({ photos, label, locale }: PhotoCarouselProps) {
-  const [step, setStep] = useState(0);
-  const current = step % photos.length;
-  const previous = step === 0 ? null : (step - 1) % photos.length;
+  const [changeCount, setChangeCount] = useState(0);
+
+  const current = changeCount % photos.length;
+  const previous = changeCount > 0 ? (changeCount - 1) % photos.length : null;
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const prefersLessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersLessMotion) return;
 
-    const timer = setInterval(() => setStep((step) => step + 1), secondsPerPhoto * 1000);
+    const showNextPhoto = () => setChangeCount((count) => count + 1);
+    const timer = setInterval(showNextPhoto, secondsPerPhoto * 1000);
     return () => clearInterval(timer);
   }, []);
 
   // The new photo comes from the right and the previous one leaves to the left.
-  function position(index: number) {
+  function positionOf(index: number) {
     if (index === current) return "translate-x-0";
     if (index === previous) return "-translate-x-full";
     return "translate-x-full transition-none";
@@ -39,8 +42,8 @@ export function PhotoCarousel({ photos, label, locale }: PhotoCarouselProps) {
           src={photo.image}
           alt={photo.alt[locale]}
           fill
-          sizes="(max-width: 760px) 100vw, 700px"
-          className={`object-cover transition-transform duration-900 ease-[cubic-bezier(0.6,0,0.2,1)] ${position(index)}`}
+          sizes="(max-width: 1280px) 100vw, 50vw"
+          className={`object-cover transition-transform duration-900 ease-[cubic-bezier(0.6,0,0.2,1)] ${positionOf(index)}`}
         />
       ))}
     </div>

@@ -10,37 +10,43 @@ export async function generateMetadata() {
   return pageMetadata("/lineup", texts.lineup.title);
 }
 
-const isComplete = bandRows.every((row) => row.bands.every((band) => band.name));
-
 export default async function LineupPage() {
   const texts = await getTexts();
+  const isComplete = bandRows.every((row) => row.bands.every((band) => band.name));
 
   return (
     <main className="relative overflow-hidden">
-      <div className="page-width relative pt-page-top pb-[min(17vw,245px)] max-[700px]:pb-[136px]">
+      <div className="page-width relative pt-page-top pb-wave">
         {artwork && (
           <Image
             src={artwork}
             alt=""
             loading="eager"
-            className="absolute top-[min(7vw,101px)] left-[min(46.5vw,670px)] w-[min(60vw,864px)] max-w-none max-[700px]:hidden"
+            className="absolute top-[min(7vw,101px)] left-[min(46.5vw,670px)] w-[min(60vw,864px)] max-w-none max-md:hidden"
           />
         )}
+
+        {/* "relative" keeps the text and the labels in front of the picture. */}
         <div className="relative">
-          <h1 className="heading mb-[clamp(24px,3vw,44px)] text-page-title">
-            {texts.lineup.title}
-          </h1>
-                    {!isComplete && (
-            <p className="mb-[clamp(24px,3vw,44px)] text-[clamp(19px,1.9vw,27px)] leading-[1.45] font-semibold min-[700px]:max-w-[min(40vw,600px)]">
+          <h1 className="heading mb-block text-page-title">{texts.lineup.title}</h1>
+
+          {!isComplete && (
+            <p className="mb-block text-lead md:max-w-[min(40vw,600px)]">
               {texts.lineup.notComplete}{" "}
-              <a href={info.contact.instagram} target="_blank" className="underline hover:text-secondary">
+              <a
+                href={info.contact.instagram}
+                target="_blank"
+                className="underline hover:text-secondary"
+              >
                 {texts.home.followUs}
               </a>
             </p>
-          )}  
+          )}
+
           <BandLabels rows={bandRows} maxFontSize={5.5} wrapOnPhone />
         </div>
       </div>
+
       <div className="absolute inset-x-0 bottom-0">
         <Wave
           above="transparent"

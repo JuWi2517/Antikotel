@@ -10,61 +10,77 @@ type BandLabelsProps = {
   wrapOnPhone?: boolean;
 };
 
-// Both in multiples of the font size.
+// Everything is in multiples of the font size (em), so the labels look the same at any size.
 const gap = 0.2;
 const labelPadding = 0.12;
-
-const wrappedListStyle =
-  "@max-[640px]:flex-row @max-[640px]:flex-wrap @max-[640px]:gap-x-[0.2em] @max-[640px]:gap-y-[0.24em] @max-[640px]:text-[10.2cqw]";
-
-function labelWidth(band: Band) {
-  return band.name ? headingWidth(band.name) + 2 * labelPadding : (band.width ?? 3);
-}
-
-function rowWidth({ indent, bands }: BandRow) {
-  const labels = bands.map(labelWidth);
-  const gaps = (bands.length - 1) * gap;
-  return indent + gaps + labels.reduce((sum, width) => sum + width, 0);
-}
+const defaultBlankWidth = 3;
 
 export function BandLabels({ rows, maxFontSize = 100, wrapOnPhone = false }: BandLabelsProps) {
   const widestRow = Math.max(...rows.map(rowWidth));
-  const fontSize = Math.min(99.6 / widestRow, maxFontSize);
+  const fontSize = Math.min(100 / widestRow, maxFontSize);
+
+  // The "!" is there because the font size below is set by the style attribute.
+  const wrappedList =
+    "max-md:flex-row max-md:flex-wrap max-md:gap-x-[0.2em] max-md:text-[10.2cqw]! max-md:whitespace-normal";
+  const wrappedRow = "max-md:contents";
 
   return (
     <div className="@container">
       <div
-        className={`heading flex flex-col gap-[0.25em] text-(length:--label-size) leading-[0.83] ${wrapOnPhone ? wrappedListStyle : ""}`}
-        style={{ "--label-size": `${fontSize.toFixed(2)}cqw` } as React.CSSProperties}
+        className={`heading flex flex-col gap-[0.25em] leading-[0.83] whitespace-nowrap ${wrapOnPhone ? wrappedList : ""}`}
+        style={{ fontSize: `${fontSize}cqw` }}
       >
         {rows.map((row, rowIndex) => (
           <ul
             key={rowIndex}
-            className={`flex ${wrapOnPhone ? "@max-[640px]:contents" : ""}`}
+            className={`flex ${wrapOnPhone ? wrappedRow : ""}`}
             style={{ gap: `${gap}em`, marginLeft: `${row.indent}em` }}
           >
             {row.bands.map((band, bandIndex) => (
-              <li
-                key={bandIndex}
-                className={`group ${wrapOnPhone ? "@min-[640px]:whitespace-nowrap" : "whitespace-nowrap"}`}
-                style={{ transform: `translateY(${band.shift ?? 0}em)` }}
-              >
-                <a
-                  href={band.url}
-                  target="_blank"
-                  className={`block pt-[0.17em] pb-[0.15em] outline-white transition-transform duration-200 ${labelColors[band.color]} ${band.url ? "group-hover:-rotate-2" : ""}`}
-                  style={{
-                    paddingInline: `${labelPadding}em`,
-                    width: band.name ? undefined : `${labelWidth(band)}em`,
-                  }}
-                >
-                  {band.name || "\u00A0"}
-                </a>
-              </li>
+              <BandLabel key={bandIndex} band={band} />
             ))}
           </ul>
         ))}
       </div>
     </div>
   );
+}
+
+function BandLabel({ band }: { band: Band }) {
+  const colors = labelColors[band.color];
+  const transform = `translateY(${band.shift ?? 0}em)`;
+
+  if (!band.name) {
+    return (
+      <li
+        aria-hidden
+        className={`h-[1.15em] ${colors}`}
+        style={{ transform, width: `${labelWidth(band)}em` }}
+      />
+    );
+  }
+
+  return (
+    <li className="group" style={{ transform }}>
+      <a
+        href={band.url}
+        target="_blank"
+        className={`block pt-[0.17em] pb-[0.15em] outline-white transition-transform duration-200 ${colors} ${band.url ? "group-hover:-rotate-2" : ""}`}
+        style={{ paddingInline: `${labelPadding}em` }}
+      >
+        {band.name}
+      </a>
+    </li>
+  );
+}
+
+function rowWidth(row: BandRow) {
+  const labels = row.bands.reduce((total, band) => total + labelWidth(band), 0);
+  const gaps = gap * (row.bands.length - 1);
+  return row.indent + labels + gaps;
+}
+
+function labelWidth(band: Band) {
+  if (!band.name) return band.width ?? defaultBlankWidth;
+  return headingWidth(band.name) + 2 * labelPadding;
 }

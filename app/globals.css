@@ -14,13 +14,27 @@
   --font-heading: var(--font-kanvas), sans-serif;
   --font-body: var(--font-montserrat), sans-serif;
 
+  /* text-page-title: the h1 of every page */
   --text-page-title: clamp(96px, 17vw, 244px);
   --text-page-title--line-height: 0.82;
 
-  --spacing-gutter: var(--gutter);
-  --spacing-page-top: clamp(36px, 5vw, 72px);
+  /* text-section-title: the h2 on the home page */
+  --text-section-title: clamp(88px, 15vw, 216px);
+  --text-section-title--line-height: 0.84;
 
-  --breakpoint-nav: 961px;
+  /* text-lead: bigger and bolder than normal text */
+  --text-lead: clamp(20px, 1.9vw, 27px);
+  --text-lead--line-height: 1.45;
+  --text-lead--font-weight: 600;
+
+  /* px-gutter: space between the content and the edge of the screen */
+  --spacing-gutter: var(--gutter);
+  /* mt-block, mb-block: space between the parts of a page */
+  --spacing-block: clamp(28px, 3.4vw, 48px);
+  /* pt-page-top: space above the h1 */
+  --spacing-page-top: clamp(36px, 5vw, 72px);
+  /* pb-wave: free space for a wave that lies over the content */
+  --spacing-wave: clamp(136px, 17vw, 245px);
 
   --ease-rise: cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -33,7 +47,7 @@
     }
   }
 
-   @keyframes slosh {
+  @keyframes slosh {
     to {
       transform: translateX(-1200px);
     }
@@ -57,6 +71,22 @@
 
 @utility page-width {
   @apply mx-auto max-w-[1440px] px-gutter;
+}
+
+/* From one edge of the screen to the other, over the gutters. */
+@utility full-bleed {
+  @apply -mx-gutter max-w-none;
+  width: calc(100% + 2 * var(--gutter));
+}
+
+/* The white button. Its size is set where it is used. */
+@utility button {
+  @apply heading inline-flex items-center bg-white text-black outline-secondary hover:bg-secondary;
+}
+
+/* A link inside a text on a white page. */
+@utility text-link {
+  @apply underline decoration-3 underline-offset-6 hover:text-primary-dark;
 }
 
 /* The states of the loading screen, see components/Intro.tsx */

@@ -12,37 +12,37 @@ type NavProps = {
   texts: Texts["nav"];
 };
 
+const pages = ["lineup", "program", "about", "bands", "partners"] as const;
+
 export function Nav({ locale, texts }: NavProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const closeMenu = () => setIsOpen(false);
 
+
+  const isHomePage = pathname === `/${locale}`;
   const otherLocale = locale === "cs" ? "en" : "cs";
-  const otherLanguagePath = pathname.replace(`/${locale}`, `/${otherLocale}`);
-  const ticketsPath = `/${locale}/tickets`;
+  const pathInOtherLanguage = pathname.replace(`/${locale}`, `/${otherLocale}`);
 
-  const links = [
-    { href: `/${locale}/lineup`, label: texts.lineup },
-    { href: `/${locale}/program`, label: texts.program },
-    { href: `/${locale}/about`, label: texts.about },
-    { href: `/${locale}/bands`, label: texts.bands },
-    { href: `/${locale}/partners`, label: texts.partners },
-  ];
+  // Tells screen readers which page is open. The styles use it too (aria-[current=page]).
+  const ariaCurrent = (path: string) => (pathname === path ? "page" : undefined);
 
-const linkStyle =
-  "flex min-h-12 items-center hover:text-secondary aria-[current=page]:text-secondary max-nav:min-h-15 max-nav:justify-end max-nav:border-b-4 max-nav:border-black max-nav:text-[50px] max-nav:text-black!";
-const mobileMenuStyle =
-  "max-nav:absolute max-nav:inset-x-0 max-nav:top-full max-nav:max-h-[calc(100dvh-84px)] max-nav:flex-col max-nav:items-stretch max-nav:gap-0 max-nav:overflow-y-auto max-nav:bg-secondary max-nav:px-5 max-nav:pt-3 max-nav:pb-5";
+  // "max-lg:" is the menu on phones and tablets, which opens with the button.
+  const linkStyle = `
+    flex min-h-12 items-center hover:text-secondary aria-[current=page]:text-secondary
+    max-lg:min-h-15 max-lg:justify-end max-lg:border-b-4 max-lg:border-black max-lg:text-[50px] max-lg:text-black!
+  `;
 
   return (
     <header
       className="sticky top-0 z-20 bg-dark transition-opacity duration-300 intro-playing:opacity-0"
-      onKeyDown={(event) => event.key === "Escape" && setIsOpen(false)}
+      onKeyDown={(event) => event.key === "Escape" && closeMenu()}
     >
       <nav
         aria-label={texts.label}
-        className="flex h-[84px] items-center justify-between gap-6 px-gutter"
+        className="flex h-21 items-center justify-between gap-6 px-gutter"
       >
-        <Link href={`/${locale}`} aria-label={texts.home} onClick={() => setIsOpen(false)}>
+        <Link href={`/${locale}`} aria-label={texts.home} onClick={closeMenu}>
           <Image
             src="/logo.png"
             alt="Antikotel"
@@ -54,33 +54,45 @@ const mobileMenuStyle =
         </Link>
 
         <div
-          className={`heading items-center gap-[clamp(20px,2.4vw,36px)] text-[27px] tracking-[0.02em] nav:flex ${mobileMenuStyle} ${
-            isOpen ? "flex" : "hidden"
-          }`}
-          onClick={() => setIsOpen(false)}
+          onClick={closeMenu}
+          className={`
+            heading flex items-center gap-[clamp(20px,2.4vw,36px)] text-[27px] tracking-[0.02em]
+            max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[calc(100dvh-84px)] max-lg:overflow-y-auto
+            max-lg:flex-col max-lg:items-stretch max-lg:gap-0 max-lg:bg-secondary max-lg:px-5 max-lg:pt-3 max-lg:pb-5
+            ${isOpen ? "" : "max-lg:hidden"}
+          `}
         >
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
-              className={linkStyle}
-            >
-              {link.label}
+          {!isHomePage && (
+            <Link href={`/${locale}`} className={linkStyle}>
+              {texts.home}
             </Link>
-          ))}
+          )}
+          {pages.map((page) => {
+            const path = `/${locale}/${page}`;
+
+            return (
+              <Link key={page} href={path} aria-current={ariaCurrent(path)} className={linkStyle}>
+                {texts[page]}
+              </Link>
+            );
+          })}
+
           <Link
-            href={otherLanguagePath}
+            href={pathInOtherLanguage}
             lang={otherLocale}
             aria-label={texts.otherLanguage}
             className={linkStyle}
           >
             {otherLocale}
           </Link>
+
           <Link
-            href={ticketsPath}
-            aria-current={pathname === ticketsPath ? "page" : undefined}
-            className="flex min-h-12 items-center bg-white px-[18px] text-black outline-secondary hover:bg-secondary max-nav:mt-4 max-nav:min-h-15 max-nav:justify-center max-nav:text-[40px] max-nav:outline-black"
+            href={`/${locale}/tickets`}
+            aria-current={ariaCurrent(`/${locale}/tickets`)}
+            className="
+              button min-h-12 px-4.5
+              max-lg:mt-4 max-lg:min-h-15 max-lg:justify-center max-lg:text-[40px] max-lg:outline-black
+            "
           >
             {texts.tickets}
           </Link>
@@ -91,21 +103,26 @@ const mobileMenuStyle =
           aria-label={texts.openMenu}
           aria-expanded={isOpen}
           onClick={() => setIsOpen(!isOpen)}
-          className="flex size-12 cursor-pointer items-center justify-center bg-white text-black outline-secondary nav:hidden"
+          className="button size-12 cursor-pointer justify-center lg:hidden"
         >
-          <svg
-            aria-hidden
-            width="28"
-            height="28"
-            viewBox="0 0 28 28"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-          >
-            <path d="M4 7h20M4 14h20M4 21h20" />
-          </svg>
+          <MenuIcon />
         </button>
       </nav>
     </header>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 28 28"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      className="size-7"
+    >
+      <path d="M4 7h20M4 14h20M4 21h20" />
+    </svg>
   );
 }

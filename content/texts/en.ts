@@ -5,7 +5,7 @@ export const en: Texts = {
     "A music festival for amateur bands from Louny and nearby. The last weekend of May at Stromovka in Louny, Czech Republic.",
   nav: {
     label: "Main menu",
-    home: "Antikotel, home page",
+    home: "Home",
     lineup: "Line-up",
     program: "Program",
     about: "About",
@@ -54,8 +54,8 @@ export const en: Texts = {
     title: "Info for\u00A0bands",
     intro: "For a band to properly play at Antikotel, it should meet a few important conditions:",
     rules: {
-      showUp:"The band must have its own stage plot or rider and send it to us.",
-      local: "You need to bring your own instruments, amps and so on.",
+      stageplan:"The band must have its own stage plot or rider and send it to us.",
+      ownInstruments: "You need to bring your own instruments, amps and so on.",
       ownSongs: "And you need to have your own songs. The exception proves the rule.",
     },
     contact: "Band applications are unfortunately for this year closed. Please check back in autumn, when the form for next year opens.",
