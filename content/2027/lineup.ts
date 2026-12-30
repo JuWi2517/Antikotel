@@ -5,8 +5,8 @@ export const bandRows: BandRow[] = [
   {
     indent: 0.06,
     bands: [
-      { name: "", width: 5.3, color: "secondary" },
-      { name: "", width: 4.4, color: "primary", shift: 0.06 },
+      { name: "", width: 5.3, color: "secondary", },
+      { name: "", width: 4.4, color: "primary", shift: 0.06,  },
     ],
   },
   {
