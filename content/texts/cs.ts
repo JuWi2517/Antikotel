@@ -47,13 +47,13 @@ export const cs = {
     intro:
       "Aby kapela mohla regulerně hrát na Antikotli, měla by splňovat následujících několik důležitých podmínek:",
     rules: {
-      showUp:
-        "Hlavní, resp. zásadní podmínkou je, aby kapela přišla. Kapely, co\u00A0nepřijdou, nebudou hrát.",
-      local: "Alespoň jeden člen kapely bydlí v\u00A0Lounech.",
-      ownSongs: "Kapela má svůj vlastní repertoár. Výjimka potvrzuje pravidlo.",
+      showUp:"Kapela musí mít svůj stage plán a zaslat nám ho.",
+      local: "Musíte mít vlastní nástroje, komba apod.",
+      ownSongs: "A musíte mít vlastní repertoár. Výjimka potvrzuje pravidlo.",
     },
-    contact: "Chcete-li si zahrát na Antikotli, napište nám prosím na",
-    instruments: "Nástroje si vezměte vlastní, komba kytarový berte taky svoje.",
+    contact: "Přihlašování kapel na tento ročník už je ukončeno. Podívejte se sem prosím znovu na podzim, kdy se otevře formulář pro další ročník.",
+    formLink: "Odkaz zde",
+    contactMail: "Pokud máte jiné dotazy, napište nám na ",
   },
   footer: {
     contact: "Kontakt",

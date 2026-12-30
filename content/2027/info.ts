@@ -9,6 +9,7 @@ export const info = {
   contact: {
     email: "info@antikotel.cz",
     bandsEmail: "kapely@antikotel.cz",
+    bandsFormUrl: "https://forms.gle/xxxxx",
     phone: "[Telefon]",
     instagram: "https://www.instagram.com/antikotel_louny",
     facebook: "https://www.facebook.com/antikotel.cz",

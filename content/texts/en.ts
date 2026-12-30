@@ -49,13 +49,13 @@ export const en: Texts = {
     title: "Info for\u00A0bands",
     intro: "For a band to properly play at Antikotel, it should meet a few important conditions:",
     rules: {
-      showUp:
-        "The main, in fact essential, condition is that the band shows up. Bands that don’t come won’t play.",
-      local: "At least one member of the band lives in\u00A0Louny.",
-      ownSongs: "The band has its own songs. The exception proves the rule.",
+      showUp:"The band must have its own stage plot and send it to us.",
+      local: "You need to bring your own instruments, amps and so on.",
+      ownSongs: "And you need to have your own songs. The exception proves the rule.",
     },
-    contact: "If you want to play at Antikotel, please write to us at",
-    instruments: "Bring your own instruments, and your own guitar amps too.",
+    contact: "Band applications are unfortunately for this year closed. Please check back in autumn, when the form for next year opens.",
+    formLink: "Link here",
+    contactMail: "If you have any other questions, contact us at ",
   },
   footer: {
     contact: "Contact",

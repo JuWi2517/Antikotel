@@ -12,8 +12,9 @@ const stripStyle = "box-decoration-clone px-[0.14em] pt-[0.13em] pb-[0.11em]";
 
 export default async function BandsPage() {
   const texts = await getTexts();
-  const { title, intro, rules, contact, instruments } = texts.bands;
+  const { title, intro, rules, contact, contactMail } = texts.bands;
   const { bandsEmail } = info.contact;
+  const { bandsFormUrl } = info.contact;
 
   return (
     <main>
@@ -37,14 +38,24 @@ export default async function BandsPage() {
           <p className="mt-[clamp(36px,4.4vw,64px)] max-w-[860px] text-pretty">
             {contact}{" "}
             <a
-              href={`mailto:${bandsEmail}`}
+              href={``}
               className="underline decoration-3 underline-offset-6 hover:text-primary-dark"
             >
-              {bandsEmail}
+              {/*{texts.bands.formLink}*/}
+            </a>
+          </p>
+
+          <p className="mt-[clamp(36px,4.4vw,64px)] max-w-[860px] text-pretty">
+            {contactMail}{""}
+            <a
+              className="underline decoration-3 underline-offset-6 hover:text-primary-dark"
+              href={"mailto:${info.contact.bandsEmail}"}
+            >
+              {info.contact.bandsEmail}
             </a>
             .
           </p>
-          <p className="mt-3 max-w-[860px] text-pretty">{instruments}</p>
+
         </div>
       </div>
       <Wave above="white" stripes={["primary", "secondary"]} below="dark" phase={0.7} />
