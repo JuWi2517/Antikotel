@@ -5,7 +5,7 @@ export async function pageMetadata(path: string, title?: string): Promise<Metada
   const locale = await getLocale();
 
   return {
-    title,
+    ...(title && { title }),
     alternates: {
       canonical: `/${locale}${path}`,
       languages: { cs: `/cs${path}`, en: `/en${path}` },

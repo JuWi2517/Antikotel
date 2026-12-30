@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL("https://www.antikotel.cz"),
     title: {
-      default: `Antikotel ${info.year}`,
+      default: `Antikotel ${info.year} | Festival ${info.place}`,
       template: `%s | Antikotel ${info.year}`,
     },
     description: texts.siteDescription,
