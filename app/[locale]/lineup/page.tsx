@@ -37,7 +37,7 @@ export default async function LineupPage() {
                 {texts.home.followUs}
               </a>
             </p>
-          )}
+          )}  
           <BandLabels rows={bandRows} maxFontSize={5.5} wrapOnPhone />
         </div>
       </div>

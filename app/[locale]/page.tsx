@@ -20,7 +20,7 @@ export default async function HomePage() {
   return (
     <main>
       <Hero />
-                <section className="page-width pt-[clamp(16px,2vw,28px)] pb-[clamp(20px,2.4vw,36px)]">
+          <section className="page-width pt-[clamp(16px,2vw,28px)] pb-[clamp(20px,2.4vw,36px)]">
           {hasBands ? (
             <>
               <h2 className="heading mb-[clamp(22px,2.8vw,40px)] text-center text-[clamp(88px,15vw,216px)] leading-[0.95]">
