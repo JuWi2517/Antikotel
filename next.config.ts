@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  
   redirects: async () => [
   ...Object.entries(oldPages).map(([page, destination]) => ({
     source: "/:index(index.php)?",
