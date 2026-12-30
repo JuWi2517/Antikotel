@@ -32,9 +32,9 @@ function runIntro() {
     if (isEverythingLoaded || isTooSlow) {
       clearInterval(timer);
       html.style.setProperty("--loaded", "1");
-setTimeout(() => (html.dataset.intro = "loaded"), 300);
-setTimeout(() => (html.dataset.intro = "flying"), 500);
-setTimeout(() => html.removeAttribute("data-intro"), 1300);
+      setTimeout(() => (html.dataset.intro = "loaded"), 500);
+      setTimeout(() => (html.dataset.intro = "flying"), 900);
+      setTimeout(() => html.removeAttribute("data-intro"), 1700);
     } else {
       html.style.setProperty("--loaded", `${loadedShare * 0.9}`);
     }
